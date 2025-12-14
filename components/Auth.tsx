@@ -9,26 +9,32 @@ interface Props {
   onLogin: (u: User) => void;
 }
 
+// Auth component handles login, registration, and guest mode
 export const Auth: React.FC<Props> = ({ onLogin }) => {
-  const [register, setRegister] = useState(false);
-  const [form, setForm] = useState({ email: '', password: '', name: '' });
-  const [loading, setLoading] = useState(false);
+  const [register, setRegister] = useState(false); // toggle between login and register
+  const [form, setForm] = useState({ email: '', password: '', name: '' }); // form state
+  const [loading, setLoading] = useState(false); // show spinner while submitting
 
+  // helper to update form fields
   const update = (k: string, v: string) => setForm(p => ({...p, [k]: v}));
 
+  // handle login/register form submission
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
       if (register) {
+        // create new account
         const cred = await createUserWithEmailAndPassword(auth, form.email, form.password);
         await updateProfile(cred.user, { displayName: form.name });
         toast.success("Account created!");
       } else {
+        // login existing account
         await signInWithEmailAndPassword(auth, form.email, form.password);
         toast.success("Welcome back!");
       }
     } catch (err: any) {
+      // basic error handling with Firebase error codes
       let msg = "Auth failed";
       if (err.code === 'auth/email-already-in-use') msg = "Email taken";
       if (err.code === 'auth/invalid-credential') msg = "Invalid credentials";

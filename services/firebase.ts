@@ -2,7 +2,6 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-// Cast import.meta to any to allow access to env properties
 const env = (import.meta as any).env;
 
 const firebaseConfig = {

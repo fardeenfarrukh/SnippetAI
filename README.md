@@ -2,10 +2,6 @@
 
 A modern web application designed to help developers organize, search, and manage their code snippets with ease. SnippetAI leverages AI‑powered auto‑tagging to automatically categorize snippets, making them easier to find and reuse across projects. It combines a clean UI, powerful search, and Firebase integration to deliver a developer‑friendly experience.
 
-## Application Screenshot
-![Application Screenshot](app-screenshot.png)  
-*(**Note:** Replace the link above with a screenshot of your running application.)*
-
 ---
 
 ## ✨ Key Features
